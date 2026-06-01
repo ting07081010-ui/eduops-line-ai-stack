@@ -1,0 +1,92 @@
+{
+  "name": "Parent Message Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "line-parent-message",
+        "responseMode": "responseNode"
+      },
+      "name": "LINE Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PRESIDIO_ANALYZER_URL}}/analyze",
+        "body": {
+          "text": "={{$json.events[0].message.text}}",
+          "language": "zh"
+        }
+      },
+      "name": "Presidio Analyze",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.PRESIDIO_ANONYMIZER_URL}}/anonymize",
+        "body": {
+          "text": "={{$json.events[0].message.text}}",
+          "analyzer_results": "={{$json}}"
+        }
+      },
+      "name": "Presidio Anonymize",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.DIFY_API_BASE}}/chat-messages",
+        "body": {
+          "inputs": {
+            "masked_message": "={{$json.text}}",
+            "student_alias": "={{$node['Lookup Student'].json.alias}}",
+            "teacher_notes": "={{$node['Lookup ClassLog'].json.teacher_notes}}"
+          },
+          "response_mode": "blocking",
+          "user": "eduops-n8n"
+        }
+      },
+      "name": "Dify Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Set status to pending — requires teacher approval before sending\nconst draft = $input.first().json;\nreturn [{\n  json: {\n    ...draft,\n    status: 'pending',\n    ai_summary: draft.answer || draft.text,\n    created_at: new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Set Pending",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}"
+      },
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    }
+  ],
+  "connections": {
+    "LINE Webhook": { "main": [[{ "node": "Presidio Analyze", "type": "main", "index": 0 }]] },
+    "Presidio Analyze": { "main": [[{ "node": "Presidio Anonymize", "type": "main", "index": 0 }]] },
+    "Presidio Anonymize": { "main": [[{ "node": "Dify Draft", "type": "main", "index": 0 }]] },
+    "Dify Draft": { "main": [[{ "node": "Set Pending", "type": "main", "index": 0 }]] },
+    "Set Pending": { "main": [[{ "node": "Respond OK", "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

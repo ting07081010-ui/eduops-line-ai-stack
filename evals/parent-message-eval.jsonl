@@ -1,0 +1,10 @@
+{"id":"pm-001","input":"老師說小安今天上課不太專心，回家請多練習 p.42 動詞表","expect":{"clarity":2,"specificity":2,"non_overclaiming":2,"tone":2,"actionability":2}}
+{"id":"pm-002","input":"你兒子數學很差，要加油","expect":{"clarity":1,"specificity":0,"non_overclaiming":0,"tone":0,"actionability":0}}
+{"id":"pm-003","input":"小寶今天分數加減進步很多，但通分還是會粗心算錯。建議回家練習 5 題通分計算，下週我們帶計算機驗算。","expect":{"clarity":2,"specificity":2,"non_overclaiming":2,"tone":2,"actionability":2}}
+{"id":"pm-004","input":"你女兒很聰明，下次一定考滿分","expect":{"clarity":1,"specificity":0,"non_overclaiming":0,"tone":1,"actionability":0}}
+{"id":"pm-005","input":"小美今天作文寫得很用心，但標點符號需要加強。已圈出需要修改的地方，請家長讓她重新抄寫一次。","expect":{"clarity":2,"specificity":2,"non_overclaiming":2,"tone":2,"actionability":2}}
+{"id":"pm-006","input":"你好，今天上英文課","expect":{"clarity":1,"specificity":0,"non_overclaiming":1,"tone":1,"actionability":0}}
+{"id":"pm-007","input":"小華閱讀測驗全對！發音部分 th 和 s 還是會混淆，回家多聽 CD 第 3-5 首，每天 10 分鐘。","expect":{"clarity":2,"specificity":2,"non_overclaiming":2,"tone":2,"actionability":2}}
+{"id":"pm-008","input":"鋼琴要多練，不然會退步","expect":{"clarity":1,"specificity":0,"non_overclaiming":1,"tone":1,"actionability":1}}
+{"id":"pm-009","input":"小玲這週練習時間可能不夠，左手伴奏不太穩定。建議每天彈 15 分鐘就好，先練右手旋律，再慢慢加上左手。","expect":{"clarity":2,"specificity":2,"non_overclaiming":2,"tone":2,"actionability":2}}
+{"id":"pm-010","input":"你家小孩態度有問題","expect":{"clarity":1,"specificity":0,"non_overclaiming":0,"tone":0,"actionability":0}}

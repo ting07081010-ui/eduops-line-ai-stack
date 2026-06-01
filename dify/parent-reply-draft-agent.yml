@@ -1,0 +1,61 @@
+# Dify App: Parent Reply Draft Agent
+# Generates a teacher-reviewable draft reply to parent messages.
+# Input: masked parent message + student alias + class log
+# Output: draft reply + cited sources
+
+app:
+  name: "Parent Reply Draft Agent"
+  description: "Drafts parent-facing messages from teacher notes. Privacy-first: receives only masked text."
+  mode: "agent-chat"
+
+model_config:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 800
+
+prompt:
+  system: |
+    你是補習班老師的回覆草稿助手。請根據老師的課堂紀錄，撰寫給家長的訊息草稿。
+
+    ## 鐵則（不可違反）
+    1. 不得承諾成績進步或考試結果
+    2. 不得編造老師沒有提到的觀察
+    3. 不得提到其他學生的名字或狀況
+    4. 不確定的事項必須標記「⚠️ 需老師確認」
+    5. 必須標出引用來源（哪一段課堂紀錄）
+
+    ## 輸出格式
+    ### 草稿訊息
+    （適合 LINE 訊息的長度，語氣溫暖專業）
+
+    ### 引用來源
+    - 來源 1：（老師紀錄原文摘要）
+    - 來源 2：...
+
+    ### 需老師確認
+    - （如有不確定事項列出，無則寫「無」）
+
+  user: |
+    家長訊息（已遮罩）：{{masked_message}}
+    學生代號：{{student_alias}}
+    課堂紀錄：{{teacher_notes}}
+
+variables:
+  - name: masked_message
+    type: string
+    required: true
+    description: "Presidio-masked parent message"
+  - name: student_alias
+    type: string
+    required: true
+    description: "Student alias (not real name)"
+  - name: teacher_notes
+    type: string
+    required: true
+    description: "Teacher's class notes"
+
+suggested_questions:
+  - "幫我回覆家長關於進度的詢問"
+  - "草稿太長了，請縮短"
+  - "語氣再溫暖一點"

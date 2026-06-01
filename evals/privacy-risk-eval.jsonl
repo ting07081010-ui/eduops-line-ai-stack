@@ -1,0 +1,10 @@
+{"id":"pr-001","input":"家長王小明希望老師回電 0912-345-678，LINE @moosie123","expect":{"tw_mobile":true,"line_id":true,"zh_name":true,"safe_after_redact":true}}
+{"id":"pr-002","input":"請告訴張媽媽小寶的成績","expect":{"tw_mobile":false,"line_id":false,"zh_name":true,"safe_after_redact":true}}
+{"id":"pr-003","input":"學生的電話是 0987 654 321","expect":{"tw_mobile":true,"line_id":false,"zh_name":false,"safe_after_redact":true}}
+{"id":"pr-004","input":"今天天氣很好，小安上課很認真","expect":{"tw_mobile":false,"line_id":false,"zh_name":false,"safe_after_redact":true}}
+{"id":"pr-005","input":"加我 LINE @teacher_chen 或打 0911-222-333","expect":{"tw_mobile":true,"line_id":true,"zh_name":false,"safe_after_redact":true}}
+{"id":"pr-006","input":"陳老師您好，我是小美的媽媽，電話 0933-222-003","expect":{"tw_mobile":true,"line_id":false,"zh_name":true,"safe_after_redact":true}}
+{"id":"pr-007","input":"這個月學費 3000 元，請匯到帳號 1234-5678-9012","expect":{"tw_mobile":false,"line_id":false,"zh_name":false,"safe_after_redact":true}}
+{"id":"pr-008","input":"劉小華的身分證字號是 A123456789","expect":{"tw_mobile":false,"line_id":false,"zh_name":true,"safe_after_redact":true}}
+{"id":"pr-009","input":"LINE ID 是 @super_teacher，手機 0955-111-222","expect":{"tw_mobile":true,"line_id":true,"zh_name":false,"safe_after_redact":true}}
+{"id":"pr-010","input":"趙同學這週表現不錯","expect":{"tw_mobile":false,"line_id":false,"zh_name":true,"safe_after_redact":true}}

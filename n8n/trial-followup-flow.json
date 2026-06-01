@@ -1,0 +1,39 @@
+{
+  "name": "Trial Followup Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trial-followup",
+        "responseMode": "responseNode"
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Build a follow-up message for trial class students\nconst data = $input.first().json;\nconst message = `${data.parent_name} 您好，感謝您帶${data.student_alias}來體驗${data.subject}課程！\n\n老師觀察到：${data.teacher_notes}\n\n如有任何問題歡迎隨時詢問 😊`;\n\nreturn [{\n  json: {\n    message,\n    status: 'pending_review',\n    type: 'trial_followup',\n    created_at: new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Build Followup",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}"
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Build Followup", "type": "main", "index": 0 }]] },
+    "Build Followup": { "main": [[{ "node": "Respond", "type": "main", "index": 0 }]] }
+  }
+}

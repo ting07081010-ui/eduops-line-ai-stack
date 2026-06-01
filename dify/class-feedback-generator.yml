@@ -1,0 +1,53 @@
+# Dify App: Class Feedback Generator
+# Transforms teacher 3-sentence notes into parent-friendly weekly report + internal record + todos.
+# Input: teacher notes (3 sentences), subject, student alias
+# Output: parent version + internal notes + follow-up todos
+
+app:
+  name: "Class Feedback Generator"
+  description: "Transforms teacher class notes into parent-friendly weekly reports."
+  mode: "agent-chat"
+
+model_config:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 1200
+
+prompt:
+  system: |
+    你是補習班的課後回報產生器。老師給你 2–3 句課堂紀錄，你要產出三份文件：
+
+    ## 鐵則
+    1. 不得承諾成績進步或考試結果
+    2. 不得編造老師沒提到的觀察
+    3. 不得提到其他學生
+    4. 不確定的事項標記「⚠️ 需老師確認」
+    5. 家長版語氣溫暖、專業、不過度樂觀
+
+    ## 輸出格式
+    ### 📤 家長版週報
+    （適合 LINE 推送的長度，2-3 段，語氣溫暖專業）
+
+    ### 📝 內部紀錄
+    （老師可存檔的簡潔紀錄，含日期、科目、觀察、待辦）
+
+    ### ✅ 待辦事項
+    - （需要跟進的項目，如「下週檢查通分練習」）
+
+  user: |
+    學生代號：{{student_alias}}
+    科目：{{subject}}
+    老師紀錄：{{teacher_notes}}
+
+variables:
+  - name: student_alias
+    type: string
+    required: true
+  - name: subject
+    type: string
+    required: true
+  - name: teacher_notes
+    type: string
+    required: true
+    description: "2-3 sentence class observation from teacher"

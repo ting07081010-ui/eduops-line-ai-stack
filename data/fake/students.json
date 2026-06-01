@@ -1,0 +1,57 @@
+[
+  {
+    "student_id": "STU-001",
+    "alias": "小安",
+    "grade": "三年級",
+    "subject": "英文",
+    "teacher": "林老師",
+    "parent_contact": {
+      "mobile": "0912-345-001",
+      "line_id": "@parent_alpha"
+    }
+  },
+  {
+    "student_id": "STU-002",
+    "alias": "小寶",
+    "grade": "五年級",
+    "subject": "數學",
+    "teacher": "陳老師",
+    "parent_contact": {
+      "mobile": "0987-654-002",
+      "line_id": "@parent_beta"
+    }
+  },
+  {
+    "student_id": "STU-003",
+    "alias": "小美",
+    "grade": "四年級",
+    "subject": "國語",
+    "teacher": "張老師",
+    "parent_contact": {
+      "mobile": "0933-222-003",
+      "line_id": "@parent_gamma"
+    }
+  },
+  {
+    "student_id": "STU-004",
+    "alias": "小華",
+    "grade": "六年級",
+    "subject": "英文",
+    "teacher": "林老師",
+    "parent_contact": {
+      "mobile": "0955-111-004",
+      "line_id": "@parent_delta"
+    }
+  },
+  {
+    "student_id": "STU-005",
+    "alias": "小玲",
+    "grade": "二年級",
+    "subject": "鋼琴",
+    "teacher": "黃老師",
+    "parent_contact": {
+      "mobile": "0966-888-005",
+      "line_id": "@parent_epsilon"
+    }
+  }
+]

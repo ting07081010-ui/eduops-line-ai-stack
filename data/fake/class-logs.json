@@ -1,0 +1,47 @@
+[
+  {
+    "log_id": "LOG-001",
+    "student_id": "STU-001",
+    "date": "2026-05-28",
+    "subject": "英文",
+    "teacher_notes": "今天學過去式，小安 verbs 背不太起來，回家請練習 p.42 的動詞表。",
+    "ai_summary": null,
+    "status": "pending"
+  },
+  {
+    "log_id": "LOG-002",
+    "student_id": "STU-002",
+    "date": "2026-05-28",
+    "subject": "數學",
+    "teacher_notes": "分數加減進步很多，但通分還是會粗心算錯。下週帶計算機驗算。",
+    "ai_summary": null,
+    "status": "pending"
+  },
+  {
+    "log_id": "LOG-003",
+    "student_id": "STU-003",
+    "date": "2026-05-29",
+    "subject": "國語",
+    "teacher_notes": "作文寫得很用心，但標點符號需要加強。已圈出需要修改的地方。",
+    "ai_summary": null,
+    "status": "pending"
+  },
+  {
+    "log_id": "LOG-004",
+    "student_id": "STU-004",
+    "date": "2026-05-29",
+    "subject": "英文",
+    "teacher_notes": "閱讀測驗全對！但發音部分 th 和 s 還是會混淆，回家多聽 CD。",
+    "ai_summary": null,
+    "status": "pending"
+  },
+  {
+    "log_id": "LOG-005",
+    "student_id": "STU-005",
+    "date": "2026-05-30",
+    "subject": "鋼琴",
+    "teacher_notes": "這週練習時間可能不夠，左手伴奏不太穩。建議每天練 15 分鐘就好。",
+    "ai_summary": null,
+    "status": "pending"
+  }
+]

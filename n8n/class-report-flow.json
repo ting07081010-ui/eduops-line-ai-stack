@@ -1,0 +1,59 @@
+{
+  "name": "Class Report Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "class-report",
+        "responseMode": "responseNode"
+      },
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.DIFY_API_BASE}}/chat-messages",
+        "body": {
+          "inputs": {
+            "student_alias": "={{$json.student_alias}}",
+            "subject": "={{$json.subject}}",
+            "teacher_notes": "={{$json.teacher_notes}}"
+          },
+          "response_mode": "blocking",
+          "user": "eduops-n8n"
+        }
+      },
+      "name": "Dify Class Feedback",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "const result = $input.first().json;\nreturn [{\n  json: {\n    parent_report: result.answer || '',\n    status: 'pending_review',\n    created_at: new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Format Output",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{$json}}"
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": { "main": [[{ "node": "Dify Class Feedback", "type": "main", "index": 0 }]] },
+    "Dify Class Feedback": { "main": [[{ "node": "Format Output", "type": "main", "index": 0 }]] },
+    "Format Output": { "main": [[{ "node": "Respond", "type": "main", "index": 0 }]] }
+  }
+}
