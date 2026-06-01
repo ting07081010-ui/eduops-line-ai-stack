@@ -1,0 +1,7 @@
+{"id":"tn-001","input":"S-003 今天上 past tense，口說比上週順，但 irregular verbs 還會混淆。作業完成一半，下次補 irregular verb worksheet。","expect":{"has_student_code":true,"has_topic":true,"has_observation":true,"has_homework_status":true,"has_follow_up":true}}
+{"id":"tn-002","input":"S-005 reading comprehension 能抓主旨，細節題容易漏看。作業少一頁，下次補 WH questions。","expect":{"has_student_code":true,"has_topic":true,"has_observation":true,"has_homework_status":true,"has_follow_up":true}}
+{"id":"tn-003","input":"今天上課很順利","expect":{"has_student_code":false,"has_topic":false,"has_observation":true,"sufficient_detail":false}}
+{"id":"tn-004","input":"S-001 請假","expect":{"has_student_code":true,"has_topic":false,"has_homework_status":false,"sufficient_detail":false}}
+{"id":"tn-005","input":"S-002 phonics consonant blends，bl-/cl- 還有困難，gr-/tr- 進步很多。作業完成，下次用遊戲練習。","expect":{"has_student_code":true,"has_topic":true,"has_observation":true,"has_homework_status":true,"has_follow_up":true}}
+{"id":"tn-006","input":"S-004 口說測驗 85 分，比上次進步 10 分。回家繼續練習聽力。","expect":{"has_student_code":true,"has_topic":true,"has_observation":true,"has_homework_status":true}}
+{"id":"tn-007","input":"S-006 今天學 present continuous，跟 simple present 搞混。下次用動作演示。","expect":{"has_student_code":true,"has_topic":true,"has_observation":true,"has_follow_up":true}}

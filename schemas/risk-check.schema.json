@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RiskCheck",
+  "type": "object",
+  "required": ["privacyRisk", "overPromising", "tone", "mentionsOtherStudent", "verdict"],
+  "properties": {
+    "privacyRisk": {
+      "type": "string",
+      "enum": ["none", "low", "high"],
+      "description": "Level of privacy risk detected"
+    },
+    "overPromising": {
+      "type": "boolean",
+      "description": "Whether the message guarantees results"
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["supportive", "neutral", "cold", "blaming"],
+      "description": "Tone of the message"
+    },
+    "mentionsOtherStudent": {
+      "type": "boolean",
+      "description": "Whether the message references another student"
+    },
+    "hasObservableBehavior": {
+      "type": "boolean",
+      "description": "Whether the message contains a specific classroom observation"
+    },
+    "hasParentAction": {
+      "type": "boolean",
+      "description": "Whether the message includes a doable parent action"
+    },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of issues found"
+    },
+    "suggestedRewrite": {
+      "type": "string",
+      "description": "Improved version if issues found"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["approve", "block", "review"],
+      "description": "Final verdict: approve=send, block=must not send, review=teacher decides"
+    },
+    "reason": {
+      "type": "string",
+      "description": "One-line explanation of verdict"
+    }
+  },
+  "additionalProperties": false
+}

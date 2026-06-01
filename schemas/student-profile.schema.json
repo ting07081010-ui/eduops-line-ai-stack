@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StudentProfile",
+  "type": "object",
+  "required": ["studentCode", "enrollmentDate"],
+  "properties": {
+    "studentCode": {
+      "type": "string",
+      "pattern": "^S-[0-9]{3}$",
+      "description": "Opaque student identifier (never a real name)"
+    },
+    "classCode": {
+      "type": "string",
+      "description": "Class identifier, e.g. M-ESL-G3-A"
+    },
+    "enrollmentDate": {
+      "type": "string",
+      "format": "date",
+      "description": "When the student enrolled"
+    },
+    "cefrLevel": {
+      "type": "string",
+      "enum": ["Pre-A1", "A1", "A2", "B1", "B2", "C1"],
+      "description": "Current CEFR level assessment"
+    },
+    "grade": {
+      "type": "string",
+      "description": "School grade level"
+    },
+    "learningGoals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Specific learning goals for this student"
+    },
+    "parentContact": {
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["line", "email"] },
+        "channelId": { "type": "string", "description": "LINE ID or email (stored separately from AI prompts)" }
+      },
+      "description": "How to reach the parent (not sent to AI)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "General notes about the student"
+    }
+  },
+  "additionalProperties": false
+}

@@ -27,5 +27,9 @@ Thumbs.db
 n8n_data/
 langfuse_db_data/
 
+# Python venv
+.venv/
+presidio/.venv/
+
 # Sprint state
 .sprint/
