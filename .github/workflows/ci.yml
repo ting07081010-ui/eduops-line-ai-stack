@@ -12,19 +12,16 @@ jobs:
         with:
           node-version: 20
 
-      - run: npm ci
-        working-directory: evals
-
-      - name: Run evals
-        run: node evals/run-evals.mjs
+      - name: Test eval and scan guardrails
+        run: node --test evals/guardrails.test.mjs
 
       - name: Secret scan
+        run: node evals/secret-scan.mjs
+
+      - name: Run evals
         run: |
-          if grep -rEn 'sk-[A-Za-z0-9]{20,}' --include=*.{mjs,js,ts,json,yml,yaml} .; then
-            echo "❌ Potential secret found!"
-            exit 1
-          fi
-          echo "✅ No secrets detected"
+          node evals/run-evals.mjs --set=parent-message
+          node evals/run-evals.mjs --set=privacy-risk
 
       - name: Validate docker-compose
         run: docker compose config
