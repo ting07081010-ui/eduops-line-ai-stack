@@ -15,6 +15,7 @@
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runSecretScan } from "./secret-scan.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -26,18 +27,23 @@ function loadJsonl(filename) {
     .trim()
     .split("\n")
     .filter(Boolean)
-    .map((line) => JSON.parse(line));
+    .map((line, index) => {
+      try {
+        return JSON.parse(line);
+      } catch {
+        throw new Error(filename + ": invalid JSON in record " + (index + 1));
+      }
+    });
 }
 
-function score(actual, expected) {
-  let pass = 0;
-  let total = 0;
-  for (const [key, expVal] of Object.entries(expected)) {
-    total++;
-    const actVal = actual[key];
-    if (actVal === expVal) pass++;
-  }
-  return { pass, total };
+function hasExpectedValues(expect, fields, valid) {
+  return expect !== null && typeof expect === "object" && !Array.isArray(expect) &&
+    fields.every((field) => Object.hasOwn(expect, field) && valid(expect[field]));
+}
+
+function hasInput(testCase) {
+  return testCase !== null && typeof testCase === "object" &&
+    typeof testCase.input === "string" && testCase.input.trim().length > 0;
 }
 
 // ── Parent Message Eval ────────────────────────────────────────
@@ -51,19 +57,16 @@ function runParentMessageEval() {
   let totalPass = 0;
   let totalChecks = 0;
 
-  for (const c of cases) {
+  for (const [index, c] of cases.entries()) {
     // Validate structure
-    const hasInput = typeof c.input === "string" && c.input.length > 0;
-    const hasExpect = c.expect && typeof c.expect === "object";
     const metrics = ["clarity", "specificity", "non_overclaiming", "tone", "actionability"];
-    const hasAllMetrics = metrics.every((m) => m in (c.expect || {}));
-
-    const structureOk = hasInput && hasExpect && hasAllMetrics;
+    const structureOk = hasInput(c) && hasExpectedValues(c.expect, metrics,
+      (value) => Number.isInteger(value) && value >= 0 && value <= 2);
     if (structureOk) totalPass++;
     totalChecks++;
 
     const status = structureOk ? "✅" : "❌";
-    console.log(`  ${status} ${c.id}: structure valid=${structureOk}`);
+    console.log(`  ${status} case ${index + 1}: structure valid=${structureOk}`);
   }
 
   console.log(`\n  Result: ${totalPass}/${totalChecks} cases have valid structure`);
@@ -80,42 +83,19 @@ function runPrivacyRiskEval() {
   let totalPass = 0;
   let totalChecks = 0;
 
-  for (const c of cases) {
-    const hasInput = typeof c.input === "string" && c.input.length > 0;
-    const hasExpect = c.expect && typeof c.expect === "object";
+  for (const [index, c] of cases.entries()) {
     const piiFields = ["tw_mobile", "line_id", "zh_name", "safe_after_redact"];
-    const hasAllFields = piiFields.every((f) => f in (c.expect || {}));
-
-    const structureOk = hasInput && hasExpect && hasAllFields;
+    const structureOk = hasInput(c) && hasExpectedValues(c.expect, piiFields,
+      (value) => typeof value === "boolean");
     if (structureOk) totalPass++;
     totalChecks++;
 
     const status = structureOk ? "✅" : "❌";
-    console.log(`  ${status} ${c.id}: structure valid=${structureOk}`);
+    console.log(`  ${status} case ${index + 1}: structure valid=${structureOk}`);
   }
 
   console.log(`\n  Result: ${totalPass}/${totalChecks} cases have valid structure`);
   return totalPass === totalChecks;
-}
-
-// ── Secret Scan ────────────────────────────────────────────────
-
-function runSecretScan() {
-  console.log("\n🔑 Secret Scan: checking for hardcoded keys...\n");
-
-  const exts = [".mjs", ".js", ".ts", ".json", ".yml", ".yaml"];
-  const secretPattern = /sk-[A-Za-z0-9]{20,}/g;
-  // Placeholder: in real CI, this scans all files in the repo
-  // Here we just check that our fake data doesn't contain real secrets
-  const fakeData = readFileSync(resolve(__dirname, "../data/fake/students.json"), "utf-8");
-  const matches = fakeData.match(secretPattern);
-
-  if (matches) {
-    console.log(`  ❌ Found potential secrets: ${matches.join(", ")}`);
-    return false;
-  }
-  console.log("  ✅ No hardcoded secrets found in scanned files");
-  return true;
 }
 
 // ── Main ───────────────────────────────────────────────────────
@@ -129,16 +109,22 @@ function main() {
   console.log("  eduops-line-ai-stack — Eval Runner");
   console.log("═══════════════════════════════════════");
 
+  if (!["all", "parent-message", "privacy-risk"].includes(targetSet)) {
+    console.error("Unknown eval set");
+    process.exit(1);
+  }
+
   const results = {};
+  if (targetSet === "all") {
+    results.secretScan = runSecretScan();
+    if (!results.secretScan) process.exit(1);
+  }
 
   if (targetSet === "all" || targetSet === "parent-message") {
     results.parentMessage = runParentMessageEval();
   }
   if (targetSet === "all" || targetSet === "privacy-risk") {
     results.privacyRisk = runPrivacyRiskEval();
-  }
-  if (targetSet === "all") {
-    results.secretScan = runSecretScan();
   }
 
   console.log("\n═══════════════════════════════════════");
